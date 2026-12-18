@@ -19,12 +19,14 @@ $avatarInitial = strtoupper(substr((string) $_SESSION['user_name'], 0, 1));
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#39244c">
+<script src="assets/js/theme.js"></script>
 <title><?php echo e($pageTitle); ?> — AYUNIYA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css?v=20261116-9">
 <link rel="stylesheet" href="assets/css/storybook.css?v=20261116-9">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261216-18">
 <script src="https://unpkg.com/feather-icons"></script>
 </head>
 <body>
@@ -54,6 +56,7 @@ $avatarInitial = strtoupper(substr((string) $_SESSION['user_name'], 0, 1));
   <div class="main">
     <header class="topbar">
       <span class="date"><?php echo e(date('l, d F Y')); ?></span>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button>
       <a class="profile profile-link" href="profile.php" aria-label="Open profile"><span><?php echo $userName; ?></span><?php if ($profilePicture !== ''): ?><img class="avatar" src="<?php echo e($profilePicture); ?>" alt="Profile picture"><?php else: ?><span class="avatar"><?php echo e($avatarInitial); ?></span><?php endif; ?></a>
       <form class="topbar-logout" action="logout.php" method="get" data-confirm="Kamu akan keluar dari akun ini." data-confirm-title="Logout dari AYUNIYA?" data-confirm-action="Logout">
         <button type="submit" aria-label="Logout" title="Logout"><i data-feather="log-out"></i></button>

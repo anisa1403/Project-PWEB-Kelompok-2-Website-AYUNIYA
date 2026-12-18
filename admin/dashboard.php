@@ -15,10 +15,12 @@ if (!defined('ADMIN_PAGE_SECTION')) {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Admin Dashboard — AYUNIYA</title>
+        <script src="../assets/js/theme.js"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="../assets/css/admin.css?v=20261116-9">
+        <link rel="stylesheet" href="../assets/css/theme.css?v=20261216-18">
     </head>
     <body class="admin-dashboard">
         <div class="admin-shell">
@@ -32,7 +34,7 @@ if (!defined('ADMIN_PAGE_SECTION')) {
                 </nav>
             </aside>
             <main class="admin-main">
-                <header class="admin-topbar"><div><p class="admin-kicker">Good to see you, admin</p><h1>Your universe at a glance.</h1></div><div class="admin-topbar-actions"><a class="admin-home-link" href="../index.php">View website ↗</a><form method="get" action="logout.php" data-confirm="Are you sure you want to log out from admin?" data-confirm-title="Leave admin space?" data-confirm-action="Log out"><button class="admin-logout-button" type="submit">Log out <span>→</span></button></form></div></header>
+                <header class="admin-topbar"><div><p class="admin-kicker">Good to see you, admin</p><h1>Your universe at a glance.</h1></div><div class="admin-topbar-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button><a class="admin-home-link" href="../index.php">View website ↗</a><form method="get" action="logout.php" data-confirm="Are you sure you want to log out from admin?" data-confirm-title="Leave admin space?" data-confirm-action="Log out"><button class="admin-logout-button" type="submit">Log out <span>→</span></button></form></div></header>
                 <section class="admin-stats overview-stats">
                     <article><span>Registered users</span><strong><?php echo $userTotal; ?></strong><a class="overview-link" href="users.php">Manage users →</a></article>
                     <article><span>Music library</span><strong><?php echo $songTotal; ?></strong><a class="overview-link" href="songs.php">Manage songs →</a></article>
@@ -240,10 +242,12 @@ $searchQuery = $search !== '' ? '&amp;search=' . rawurlencode($search) : '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard — AYUNIYA</title>
+    <script src="../assets/js/theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/admin.css?v=20261116-9">
+    <link rel="stylesheet" href="../assets/css/theme.css?v=20261216-18">
 </head>
 <body class="admin-dashboard">
     <div class="admin-shell">
@@ -257,7 +261,7 @@ $searchQuery = $search !== '' ? '&amp;search=' . rawurlencode($search) : '';
             </nav>
         </aside>
         <main class="admin-main">
-            <header class="admin-topbar"><div><p class="admin-kicker">Good to see you, admin</p><h1>Keep AYUNIYA in tune.</h1></div><div class="admin-topbar-actions"><a class="admin-home-link" href="../index.php">View website ↗</a><form method="get" action="logout.php" data-confirm="Are you sure you want to log out from admin?" data-confirm-title="Leave admin space?" data-confirm-action="Log out"><button class="admin-logout-button" type="submit">Log out <span>→</span></button></form></div></header>
+            <header class="admin-topbar"><div><p class="admin-kicker">Good to see you, admin</p><h1>Keep AYUNIYA in tune.</h1></div><div class="admin-topbar-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button><a class="admin-home-link" href="../index.php">View website ↗</a><form method="get" action="logout.php" data-confirm="Are you sure you want to log out from admin?" data-confirm-title="Leave admin space?" data-confirm-action="Log out"><button class="admin-logout-button" type="submit">Log out <span>→</span></button></form></div></header>
             <?php if ($error !== ''): ?><div class="admin-alert error"><span class="admin-alert-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3 2.8 20h18.4L12 3Z"></path><path class="icon-cutout" d="M12 9v5"></path><circle class="icon-cutout" cx="12" cy="17.5" r=".75"></circle></svg></span><span><?php echo e($error); ?></span></div><?php elseif ($message !== ''): ?><div class="admin-alert success"><span class="admin-alert-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"></circle><path class="icon-cutout" d="m8 12 2.5 2.5L16 9"></path></svg></span><span><?php echo e($message); ?></span></div><?php endif; ?>
             <?php if ($section === 'users'): ?>
                 <section class="admin-panel">
@@ -271,13 +275,13 @@ $searchQuery = $search !== '' ? '&amp;search=' . rawurlencode($search) : '';
                         <button class="admin-button" type="submit"><?php echo $editUser ? 'Save changes' : 'Add user'; ?> →</button>
                     </form>
                 </section>
-                <section class="admin-panel">
+                <section class="admin-panel" id="users-list">
                     <div class="panel-heading"><div><p class="admin-kicker">User management</p><h2>All users</h2></div></div>
                     <form class="table-tools" method="get" action="users.php"><label for="user-search">Search all user columns</label><div><input id="user-search" name="search" type="search" value="<?php echo e($search); ?>" placeholder="Name, email, ID, date..."><button class="search-button" type="submit">Search</button><?php if ($search !== ''): ?><a class="clear-search" href="users.php">Clear</a><?php endif; ?></div></form>
                     <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Actions</th></tr></thead><tbody>
                     <?php foreach ($users as $user): ?><tr><td><strong><?php echo e((string) $user['nama']); ?></strong></td><td><?php echo e((string) $user['email']); ?></td><td><?php echo e(date('d M Y', strtotime((string) $user['created_at']))); ?></td><td class="actions"><a class="action-edit" href="users.php?edit_user=<?php echo (int) $user['id_user']; ?>">Edit</a><form method="post" action="users.php" data-confirm="Are you sure you want to delete this user?" data-confirm-title="Delete this user?" data-confirm-action="Delete"><input type="hidden" name="action" value="delete_user"><input type="hidden" name="id_user" value="<?php echo (int) $user['id_user']; ?>"><button class="action-delete" type="submit">Delete</button></form></td></tr><?php endforeach; ?>
                     <?php if (!$users): ?><tr><td colspan="4" class="empty-row">Belum ada user.</td></tr><?php endif; ?></tbody></table></div>
-                    <div class="pagination"><span>Page <?php echo $page; ?> of <?php echo $userTotalPages; ?> · <?php echo $filteredUserCount; ?> result(s)</span><div><?php if ($page > 1): ?><a href="users.php?page=<?php echo $page - 1; ?><?php echo $searchQuery; ?>">← Previous</a><?php endif; ?><?php if ($page < $userTotalPages): ?><a href="users.php?page=<?php echo $page + 1; ?><?php echo $searchQuery; ?>">Next →</a><?php endif; ?></div></div>
+                    <div class="pagination"><span>Page <?php echo $page; ?> of <?php echo $userTotalPages; ?> · <?php echo $filteredUserCount; ?> result(s)</span><div><?php if ($page > 1): ?><a href="users.php?page=<?php echo $page - 1; ?><?php echo $searchQuery; ?>#users-list">← Previous</a><?php endif; ?><?php if ($page < $userTotalPages): ?><a href="users.php?page=<?php echo $page + 1; ?><?php echo $searchQuery; ?>#users-list">Next →</a><?php endif; ?></div></div>
                 </section>
             <?php else: ?>
                 <section class="admin-panel">
@@ -290,13 +294,13 @@ $searchQuery = $search !== '' ? '&amp;search=' . rawurlencode($search) : '';
                         <button class="admin-button" type="submit"><?php echo $editSong ? 'Save changes' : 'Add song'; ?> →</button>
                     </form>
                 </section>
-                <section class="admin-panel">
+                <section class="admin-panel" id="songs-list">
                     <div class="panel-heading"><div><p class="admin-kicker">Your soundtrack</p><h2>All songs</h2></div></div>
                     <form class="table-tools" method="get" action="songs.php"><label for="song-search">Search all song columns</label><div><input id="song-search" name="search" type="search" value="<?php echo e($search); ?>" placeholder="Title, artist, mood, vibe..."><button class="search-button" type="submit">Search</button><?php if ($search !== ''): ?><a class="clear-search" href="songs.php">Clear</a><?php endif; ?></div></form>
                     <div class="table-wrap"><table><thead><tr><th>Song</th><th>Categories</th><th>Spotify</th><th>Actions</th></tr></thead><tbody>
                     <?php foreach ($songs as $song): ?><tr><td><strong><?php echo e((string) $song['title']); ?></strong><small><?php echo e((string) $song['artist']); ?></small></td><td><?php echo e((string) $song['mood_category']); ?> · <?php echo e((string) $song['vibe_category']); ?></td><td><?php echo (string) $song['spotify_embed_url'] !== '' ? 'Connected' : 'Missing'; ?></td><td class="actions"><a class="action-edit" href="songs.php?edit_song=<?php echo (int) $song['id_song']; ?>">Edit</a><form method="post" action="songs.php" data-confirm="Are you sure you want to delete this song?" data-confirm-title="Delete this song?" data-confirm-action="Delete"><input type="hidden" name="action" value="delete_song"><input type="hidden" name="id_song" value="<?php echo (int) $song['id_song']; ?>"><button class="action-delete" type="submit">Delete</button></form></td></tr><?php endforeach; ?>
                     <?php if (!$songs): ?><tr><td colspan="4" class="empty-row">Belum ada lagu.</td></tr><?php endif; ?></tbody></table></div>
-                    <div class="pagination"><span>Page <?php echo $page; ?> of <?php echo $songTotalPages; ?> · <?php echo $filteredSongCount; ?> result(s)</span><div><?php if ($page > 1): ?><a href="songs.php?page=<?php echo $page - 1; ?><?php echo $searchQuery; ?>">← Previous</a><?php endif; ?><?php if ($page < $songTotalPages): ?><a href="songs.php?page=<?php echo $page + 1; ?><?php echo $searchQuery; ?>">Next →</a><?php endif; ?></div></div>
+                    <div class="pagination"><span>Page <?php echo $page; ?> of <?php echo $songTotalPages; ?> · <?php echo $filteredSongCount; ?> result(s)</span><div><?php if ($page > 1): ?><a href="songs.php?page=<?php echo $page - 1; ?><?php echo $searchQuery; ?>#songs-list">← Previous</a><?php endif; ?><?php if ($page < $songTotalPages): ?><a href="songs.php?page=<?php echo $page + 1; ?><?php echo $searchQuery; ?>#songs-list">Next →</a><?php endif; ?></div></div>
                 </section>
             <?php endif; ?>
         </main>

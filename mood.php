@@ -142,7 +142,7 @@ require __DIR__ . '/includes/app_header.php';
             </div>
         </form>
     </section>
-    <section class="panel" style="margin-top:20px">
+    <section class="panel pagination-section" id="mood-history" style="margin-top:20px">
         <h2>Your mood history</h2>
         <form class="list-search" method="get">
             <label for="mood-search">Cari mood</label>
@@ -169,8 +169,8 @@ require __DIR__ . '/includes/app_header.php';
             <div class="pagination">
                 <span>Halaman <?php echo $page; ?> dari <?php echo $totalPages; ?> · <?php echo $totalMoods; ?> mood</span>
                 <div>
-                    <?php if ($page > 1): ?><a href="mood.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page - 1; ?>">← Sebelumnya</a><?php endif; ?>
-                    <?php if ($page < $totalPages): ?><a href="mood.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page + 1; ?>">Selanjutnya →</a><?php endif; ?>
+                    <?php if ($page > 1): ?><a href="mood.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page - 1; ?>#mood-history">← Sebelumnya</a><?php endif; ?>
+                    <?php if ($page < $totalPages): ?><a href="mood.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page + 1; ?>#mood-history">Selanjutnya →</a><?php endif; ?>
                 </div>
             </div>
         <?php endif; ?>

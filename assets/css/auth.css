@@ -149,6 +149,15 @@ a {
   background: #fff3f7;
   font-size: 13px;
 }
+.auth-success {
+  margin: 0 0 18px;
+  padding: 11px 13px;
+  border: 1px solid #cfe4d3;
+  border-radius: 11px;
+  color: #4f795a;
+  background: #f2fbf2;
+  font-size: 13px;
+}
 .form-options {
   display: flex;
   align-items: center;

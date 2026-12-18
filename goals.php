@@ -102,7 +102,7 @@ require __DIR__ . '/includes/app_header.php';
             <button class="button" type="submit">Save goal <i data-feather="arrow-right"></i></button>
         </form>
     </section>
-    <section class="panel">
+    <section class="panel pagination-section" id="goals-list">
         <h2>My goals</h2>
         <form class="list-search" method="get">
             <label for="goal-search">Cari goal</label>
@@ -135,8 +135,8 @@ require __DIR__ . '/includes/app_header.php';
             <div class="pagination">
                 <span>Halaman <?php echo $page; ?> dari <?php echo $totalPages; ?> · <?php echo $totalGoals; ?> goal</span>
                 <div>
-                    <?php if ($page > 1): ?><a href="goals.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page - 1; ?>">← Sebelumnya</a><?php endif; ?>
-                    <?php if ($page < $totalPages): ?><a href="goals.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page + 1; ?>">Selanjutnya →</a><?php endif; ?>
+                    <?php if ($page > 1): ?><a href="goals.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page - 1; ?>#goals-list">← Sebelumnya</a><?php endif; ?>
+                    <?php if ($page < $totalPages): ?><a href="goals.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page + 1; ?>#goals-list">Selanjutnya →</a><?php endif; ?>
                 </div>
             </div>
         <?php endif; ?>

@@ -79,7 +79,7 @@ require __DIR__ . '/includes/app_header.php';
             <button class="button" type="submit">Save journal <i data-feather="arrow-right"></i></button>
         </form>
     </section>
-    <section class="panel">
+    <section class="panel pagination-section" id="journal-list">
         <h2>My journal</h2>
         <form class="list-search" method="get">
             <label for="journal-search">Cari journal</label>
@@ -106,8 +106,8 @@ require __DIR__ . '/includes/app_header.php';
             <div class="pagination">
                 <span>Halaman <?php echo $page; ?> dari <?php echo $totalPages; ?> · <?php echo $totalJournals; ?> journal</span>
                 <div>
-                    <?php if ($page > 1): ?><a href="journal.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page - 1; ?>">← Sebelumnya</a><?php endif; ?>
-                    <?php if ($page < $totalPages): ?><a href="journal.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page + 1; ?>">Selanjutnya →</a><?php endif; ?>
+                    <?php if ($page > 1): ?><a href="journal.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page - 1; ?>#journal-list">← Sebelumnya</a><?php endif; ?>
+                    <?php if ($page < $totalPages): ?><a href="journal.php?q=<?php echo urlencode($search); ?>&amp;page=<?php echo $page + 1; ?>#journal-list">Selanjutnya →</a><?php endif; ?>
                 </div>
             </div>
         <?php endif; ?>

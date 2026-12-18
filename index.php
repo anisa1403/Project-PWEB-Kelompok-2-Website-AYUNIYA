@@ -8,6 +8,7 @@ declare(strict_types=1);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="AYUNIYA is your personal space to understand your feelings, capture your moments, achieve your goals, and discover your aura.">
     <title>AYUNIYA — Your Space, Your Story, Your Aura</title>
+    <script src="assets/js/theme.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -294,8 +295,8 @@ declare(strict_types=1);
 
     <style id="ayuniya-hero-overrides">
       /* AYUNIYA landing: celestial artwork and accessible controls. */
-      html { scroll-padding-top: 2rem; }
-      .site-header { position:sticky; top:0; z-index:30; background:rgba(52,37,68,.12)!important; border-bottom:1px solid rgba(255,255,255,.16)!important; box-shadow:0 6px 24px rgba(35,20,50,.18)!important; backdrop-filter:blur(10px)!important; transition:background .25s ease, border-color .25s ease, box-shadow .25s ease, backdrop-filter .25s ease; }
+      html { scroll-padding-top: 6rem; }
+      .site-header { position:fixed; top:0; right:0; left:0; z-index:30; background:rgba(52,37,68,.12)!important; border-bottom:1px solid rgba(255,255,255,.16)!important; box-shadow:0 6px 24px rgba(35,20,50,.18)!important; backdrop-filter:blur(10px)!important; transition:background .25s ease, border-color .25s ease, box-shadow .25s ease, backdrop-filter .25s ease; }
       .site-header.is-scrolled { background:rgba(255,250,253,.96)!important; border-bottom-color:#efd8f0!important; box-shadow:0 5px 22px rgba(77,39,106,.14)!important; backdrop-filter:blur(16px)!important; }
       .site-header .nav { height:88px; width:min(1380px, calc(100% - 64px)); }
       .site-header .brand { color:#fff1f9!important; font-size:26px; letter-spacing:.06em; text-shadow:0 2px 12px #38235466; transition:color .25s ease, text-shadow .25s ease; }
@@ -351,6 +352,7 @@ declare(strict_types=1);
       }
       @media(prefers-reduced-motion:reduce) { .ayuniya-action { transition:none; } }
     </style>
+    <link rel="stylesheet" href="assets/css/theme.css?v=20261216-18">
 </head>
 <body>
     <header class="site-header">
@@ -365,6 +367,7 @@ declare(strict_types=1);
                 <a class="login-link" href="login.php">Log in</a>
                 <a class="button" href="register.php">Get started <span aria-hidden="true">→</span></a>
             </div>
+            <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button>
             <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
         </nav>
     </header>
@@ -449,7 +452,6 @@ declare(strict_types=1);
                         <li>Simple tools for everyday reflection</li>
                         <li>A little encouragement, whenever you need it</li>
                     </ul>
-                    <a class="button" href="register.php" data-auth-trigger="register">Create your space <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -505,7 +507,7 @@ declare(strict_types=1);
         const heroSection = document.getElementById("home");
         const menuButton = document.getElementById("menu-button");
         const updateHeaderState = () => {
-            const scrollThreshold = Math.max(40, heroSection.offsetHeight - siteHeader.offsetHeight - 80);
+            const scrollThreshold = Math.max(40, heroSection.offsetHeight - siteHeader.offsetHeight);
             siteHeader.classList.toggle("is-scrolled", window.scrollY > scrollThreshold);
         };
         window.addEventListener("scroll", updateHeaderState, { passive: true });
@@ -530,6 +532,7 @@ declare(strict_types=1);
         const modalTitle = document.getElementById("modal-title");
         const modalDescription = document.getElementById("modal-description");
         const modalSwitch = document.getElementById("modal-switch");
+        let authModalTrigger = null;
         document.querySelectorAll(".modal-password-toggle").forEach((toggle) => toggle.addEventListener("click", () => {
             const input = toggle.parentElement.querySelector("input"), visible = input.type === "text";
             input.type = visible ? "password" : "text";
@@ -562,10 +565,13 @@ declare(strict_types=1);
             authModal.classList.remove("open");
             authModal.setAttribute("aria-hidden", "true");
             document.body.classList.remove("modal-open");
+            if (authModalTrigger && authModalTrigger.isConnected) authModalTrigger.focus();
+            authModalTrigger = null;
         };
         document.querySelectorAll("[data-auth-trigger]").forEach((trigger) => {
             trigger.addEventListener("click", (event) => {
                 event.preventDefault();
+                authModalTrigger = trigger;
                 showAuthModal(trigger.dataset.authTrigger);
             });
         });
@@ -576,7 +582,22 @@ declare(strict_types=1);
             if (switchButton) showAuthModal(switchButton.dataset.authSwitch);
         });
         document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape" && authModal.classList.contains("open")) closeAuthModal();
+            if (!authModal.classList.contains("open")) return;
+            if (event.key === "Escape") {
+                closeAuthModal();
+                return;
+            }
+            if (event.key !== "Tab") return;
+            const focusable = Array.from(authModal.querySelectorAll("button, input, a[href], select, textarea"))
+                .filter((element) => !element.disabled && element.getClientRects().length > 0);
+            const first = focusable[0], last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && (document.activeElement === last || !authModal.contains(document.activeElement))) {
+                event.preventDefault();
+                first.focus();
+            }
         });
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
