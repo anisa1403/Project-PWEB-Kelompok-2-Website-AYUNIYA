@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="face" cx="30%" cy="22%" r="80%">
+      <stop stop-color="#fff6c8"/>
+      <stop offset=".32" stop-color="#ffe477"/>
+      <stop offset=".78" stop-color="#ffc33e"/>
+      <stop offset="1" stop-color="#df8c27"/>
+    </radialGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#382044" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <ellipse cx="50" cy="87" rx="24" ry="5" fill="#382044" opacity=".14"/>
+  <circle cx="50" cy="46" r="35" fill="url(#face)" stroke="#fff3c1" stroke-width="2" filter="url(#shadow)"/>
+  <ellipse cx="37" cy="28" rx="17" ry="8" fill="#fff" opacity=".42" transform="rotate(-25 37 28)"/>
+  <ellipse cx="37" cy="44" rx="6.5" ry="8" fill="#553624"/>
+  <ellipse cx="63" cy="44" rx="6.5" ry="8" fill="#553624"/>
+  <circle cx="39" cy="41" r="2.2" fill="#fff"/>
+  <circle cx="65" cy="41" r="2.2" fill="#fff"/>
+  <ellipse cx="32" cy="54" rx="6" ry="3.5" fill="#f47b75" opacity=".48"/>
+  <ellipse cx="68" cy="54" rx="6" ry="3.5" fill="#f47b75" opacity=".48"/>
+  <path d="M38 57q12 13 24 0" fill="none" stroke="#553624" stroke-linecap="round" stroke-width="4"/>
+</svg>

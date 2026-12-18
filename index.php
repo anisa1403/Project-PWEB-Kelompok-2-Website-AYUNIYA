@@ -209,6 +209,13 @@ declare(strict_types=1);
         footer { padding: 32px 0; background: #302541; color: #d6cce5; }
         .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
         .footer-brand { color: var(--white); }
+        .footer-brand-name {
+            background: linear-gradient(90deg, #ffe1ef, #d9c0ff 60%, #c7b1ff);
+            background-clip: text;
+            color: transparent;
+            -webkit-background-clip: text;
+            filter: drop-shadow(0 2px 8px rgba(196, 146, 232, .35));
+        }
         .footer-copy { margin: 0; font-size: 12px; }
         .footer-tagline { margin: 0; font-size: 12px; }
         .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
@@ -333,6 +340,7 @@ declare(strict_types=1);
         .site-header .nav.open .nav-actions { top:222px; }
         .site-header .nav.open .nav-links a, .site-header .nav.open .login-link { color:#684987!important; }
         .ayuniya-hero { min-height:100svh; padding:130px 20px 80px; }
+        .ayuniya-sky { top:70px; height:calc(100% - 70px); }
         .ayuniya-hero-content { transform:translateY(3vh); }
         .ayuniya-hero-content h1 { font-size:clamp(55px,12vw,102px)!important; letter-spacing:.035em!important; }
         .ayuniya-tagline { max-width:650px; font-size:clamp(11px,2vw,17px); }
@@ -350,9 +358,27 @@ declare(strict_types=1);
         .ayuniya-actions { gap:13px; margin-top:34px; }
         .ayuniya-action { width:min(100%,310px); min-width:0; min-height:54px; font-size:15px; }
       }
+      @media(max-width:520px) {
+        .feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+        .feature-card { min-width:0; min-height:0; padding:16px 13px; }
+        .feature-icon { width:40px; height:40px; margin-bottom:16px; }
+        .feature-card h3 { font-size:15px; line-height:1.25; }
+        .feature-card p { font-size:11px; line-height:1.5; }
+      }
+      @media(max-width:850px) and (max-height:500px) {
+        .ayuniya-hero { min-height:650px; }
+        .ayuniya-hero-content { transform:translateY(70px); }
+      }
+      @media(max-height:700px) and (min-width:851px) {
+        .ayuniya-hero-content { transform:translateY(calc(6vh + clamp(0px, calc(27vh - 97px), 70px))); }
+      }
+      @media(max-height:600px) and (min-width:851px) {
+        .ayuniya-hero-content h1 { transform:translateY(36px); }
+        .ayuniya-tagline { margin-top:39px; }
+      }
       @media(prefers-reduced-motion:reduce) { .ayuniya-action { transition:none; } }
     </style>
-    <link rel="stylesheet" href="assets/css/theme.css?v=20261216-18">
+    <link rel="stylesheet" href="assets/css/theme.css?v=20261218-1">
 </head>
 <body>
     <header class="site-header">
@@ -375,7 +401,7 @@ declare(strict_types=1);
     <main>
         <section class="ayuniya-hero" id="home" aria-labelledby="hero-title">
             <!-- Ilustrasi langit, terpisah dari judul dan tombol agar tetap responsif -->
-            <svg class="ayuniya-sky" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+            <svg class="ayuniya-sky" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMin slice">
  <defs>
     <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
       <stop stop-color="#4b327a"/><stop offset=".33" stop-color="#71509c"/><stop offset=".64" stop-color="#aa6bad"/><stop offset=".82" stop-color="#d98bbf"/><stop offset="1" stop-color="#edadd0"/>
@@ -393,7 +419,6 @@ declare(strict_types=1);
   <circle cx="807" cy="216" r="146" fill="url(#moon-halo)"/>
   <g><circle cx="376" cy="486" r="1.0" fill="#ffe3fa" opacity="0.43" /><circle cx="253" cy="107" r="0.8" fill="#ffe3fa" opacity="0.81" /><circle cx="1425" cy="408" r="1.6" fill="#ffe3fa" opacity="0.61" /><circle cx="594" cy="260" r="0.8" fill="#ffe3fa" opacity="0.46" /><circle cx="208" cy="374" r="1.9" fill="#ffe3fa" opacity="0.47" /><circle cx="1295" cy="394" r="0.7" fill="#ffe3fa" opacity="0.62" /><circle cx="544" cy="351" r="1.7" fill="#ffe3fa" opacity="0.44" /><circle cx="1407" cy="544" r="1.6" fill="#ffe3fa" opacity="0.8" /><circle cx="1437" cy="434" r="1.2" fill="#ffe3fa" opacity="0.66" /><circle cx="944" cy="252" r="1.0" fill="#ffe3fa" opacity="0.65" /><circle cx="1523" cy="452" r="1.5" fill="#ffe3fa" opacity="0.92" /><circle cx="1525" cy="142" r="1.1" fill="#ffe3fa" opacity="0.42" /><circle cx="44" cy="386" r="2.0" fill="#ffe3fa" opacity="0.6" /><circle cx="422" cy="512" r="0.8" fill="#ffe3fa" opacity="0.59" /><circle cx="473" cy="158" r="2.0" fill="#ffe3fa" opacity="0.81" /><circle cx="1399" cy="583" r="0.9" fill="#ffe3fa" opacity="0.51" /><circle cx="1330" cy="103" r="1.5" fill="#ffe3fa" opacity="0.57" /><circle cx="1336" cy="162" r="1.1" fill="#ffe3fa" opacity="0.42" /><circle cx="575" cy="280" r="1.6" fill="#ffe3fa" opacity="0.74" /><circle cx="409" cy="160" r="1.1" fill="#ffe3fa" opacity="0.91" /><circle cx="552" cy="164" r="2.0" fill="#ffe3fa" opacity="0.8" /><circle cx="1243" cy="435" r="1.4" fill="#ffe3fa" opacity="0.67" /><circle cx="596" cy="600" r="1.1" fill="#ffe3fa" opacity="0.63" /><circle cx="1135" cy="558" r="0.8" fill="#ffe3fa" opacity="0.55" /><circle cx="286" cy="233" r="0.8" fill="#ffe3fa" opacity="0.65" /><circle cx="1348" cy="451" r="1.9" fill="#ffe3fa" opacity="0.46" /><circle cx="1194" cy="234" r="1.1" fill="#ffe3fa" opacity="0.69" /><circle cx="1013" cy="172" r="1.4" fill="#ffe3fa" opacity="0.86" /><circle cx="1432" cy="240" r="2.0" fill="#ffe3fa" opacity="0.65" /><circle cx="284" cy="335" r="1.9" fill="#ffe3fa" opacity="0.61" /><circle cx="246" cy="424" r="2.0" fill="#ffe3fa" opacity="0.89" /><circle cx="312" cy="102" r="0.8" fill="#ffe3fa" opacity="0.89" /><circle cx="1315" cy="510" r="1.2" fill="#ffe3fa" opacity="0.91" /><circle cx="1535" cy="617" r="1.3" fill="#ffe3fa" opacity="0.53" /><circle cx="1431" cy="249" r="1.7" fill="#ffe3fa" opacity="0.42" /><circle cx="652" cy="112" r="1.4" fill="#ffe3fa" opacity="0.53" /><circle cx="279" cy="268" r="0.9" fill="#ffe3fa" opacity="0.43" /><circle cx="262" cy="195" r="1.2" fill="#ffe3fa" opacity="0.68" /><circle cx="1322" cy="413" r="1.2" fill="#ffe3fa" opacity="0.56" /><circle cx="1309" cy="263" r="1.6" fill="#ffe3fa" opacity="0.77" /><circle cx="606" cy="114" r="0.7" fill="#ffe3fa" opacity="0.52" /><circle cx="414" cy="114" r="0.9" fill="#ffe3fa" opacity="0.51" /><circle cx="251" cy="259" r="1.9" fill="#ffe3fa" opacity="0.78" /><circle cx="574" cy="484" r="1.8" fill="#ffe3fa" opacity="0.55" /><circle cx="577" cy="250" r="1.1" fill="#ffe3fa" opacity="0.81" /><circle cx="349" cy="274" r="1.3" fill="#ffe3fa" opacity="0.57" /><circle cx="1013" cy="581" r="1.1" fill="#ffe3fa" opacity="0.57" /><circle cx="1198" cy="553" r="1.3" fill="#ffe3fa" opacity="0.61" /><circle cx="952" cy="212" r="1.7" fill="#ffe3fa" opacity="0.56" /><circle cx="410" cy="355" r="1.8" fill="#ffe3fa" opacity="0.66" /><circle cx="1328" cy="276" r="1.1" fill="#ffe3fa" opacity="0.61" /><circle cx="1118" cy="545" r="0.8" fill="#ffe3fa" opacity="0.54" /><circle cx="1115" cy="406" r="0.7" fill="#ffe3fa" opacity="0.81" /><circle cx="446" cy="430" r="1.6" fill="#ffe3fa" opacity="0.74" /><circle cx="1226" cy="146" r="1.1" fill="#ffe3fa" opacity="0.75" /><circle cx="1567" cy="446" r="1.8" fill="#ffe3fa" opacity="0.42" /><circle cx="727" cy="271" r="0.8" fill="#ffe3fa" opacity="0.76" /><circle cx="114" cy="172" r="1.1" fill="#ffe3fa" opacity="0.48" /><circle cx="69" cy="464" r="0.8" fill="#ffe3fa" opacity="0.83" /><circle cx="126" cy="116" r="1.4" fill="#ffe3fa" opacity="0.78" /><circle cx="1012" cy="128" r="0.8" fill="#ffe3fa" opacity="0.62" /><circle cx="1509" cy="190" r="0.8" fill="#ffe3fa" opacity="0.83" /><circle cx="464" cy="542" r="1.4" fill="#ffe3fa" opacity="0.45" /><circle cx="1004" cy="631" r="1.6" fill="#ffe3fa" opacity="0.89" /><circle cx="172" cy="643" r="1.2" fill="#ffe3fa" opacity="0.75" /><circle cx="288" cy="310" r="0.8" fill="#ffe3fa" opacity="0.87" /><circle cx="586" cy="335" r="1.7" fill="#ffe3fa" opacity="0.89" /><circle cx="718" cy="185" r="1.5" fill="#ffe3fa" opacity="0.61" /><circle cx="1138" cy="125" r="1.1" fill="#ffe3fa" opacity="0.64" /><circle cx="1449" cy="557" r="1.2" fill="#ffe3fa" opacity="0.43" /><circle cx="520" cy="299" r="1.0" fill="#ffe3fa" opacity="0.71" /><circle cx="95" cy="498" r="1.1" fill="#ffe3fa" opacity="0.74" /><circle cx="1115" cy="364" r="1.5" fill="#ffe3fa" opacity="0.5" /><circle cx="101" cy="592" r="1.7" fill="#ffe3fa" opacity="0.78" /><circle cx="1362" cy="207" r="2.0" fill="#ffe3fa" opacity="0.58" /><circle cx="1513" cy="393" r="1.4" fill="#ffe3fa" opacity="0.69" /><circle cx="450" cy="564" r="0.7" fill="#ffe3fa" opacity="0.46" /><circle cx="399" cy="599" r="1.1" fill="#ffe3fa" opacity="0.69" /><circle cx="1395" cy="330" r="1.1" fill="#ffe3fa" opacity="0.56" /><circle cx="60" cy="647" r="0.8" fill="#ffe3fa" opacity="0.92" /><circle cx="1159" cy="344" r="1.5" fill="#ffe3fa" opacity="0.54" /><path d="M280 142.0Q282.85 165.55 307.0 169Q283.3 171.55 280 196.0Q277.75 171.7 253.0 169Q276.7 166.15 280 142.0Z" fill="#ffdcf2" filter="url(#smallGlow)" /><path d="M1037 132.8Q1038.71 146.93 1053.2 149Q1038.98 150.53 1037 165.2Q1035.65 150.62 1020.8 149Q1035.02 147.29 1037 132.8Z" fill="#ffdcf2" filter="url(#smallGlow)" /><path d="M1413 154.2Q1416.04 179.32 1441.8 183Q1416.52 185.72 1413 211.8Q1410.6 185.88 1384.2 183Q1409.48 179.96 1413 154.2Z" fill="#ffdcf2" filter="url(#smallGlow)" /><path d="M144 508.6Q145.52 521.16 158.4 523Q145.76 524.36 144 537.4Q142.8 524.44 129.6 523Q142.24 521.48 144 508.6Z" fill="#ffdcf2" filter="url(#smallGlow)" /><path d="M1250 420.2Q1252.09 437.47 1269.8 440Q1252.42 441.87 1250 459.8Q1248.35 441.98 1230.2 440Q1247.58 437.91 1250 420.2Z" fill="#ffdcf2" filter="url(#smallGlow)" /><path d="M988 315.6Q989.52 328.16 1002.4 330Q989.76 331.36 988 344.4Q986.8 331.44 973.6 330Q986.24 328.48 988 315.6Z" fill="#ffdcf2" filter="url(#smallGlow)" /><path d="M120 141.0Q120.95 148.85 129.0 150Q121.1 150.85 120 159.0Q119.25 150.9 111.0 150Q118.9 149.05 120 141.0Z" fill="#ffdcf2" filter="url(#smallGlow)" /><path d="M489 113.0Q489.95 120.85 498.0 122Q490.1 122.85 489 131.0Q488.25 122.9 480.0 122Q487.9 121.05 489 113.0Z" fill="#ffdcf2" filter="url(#smallGlow)" /><path d="M79 380H101M90 369V391" stroke="#ffe8f4" stroke-width="2" opacity=".8" /><path d="M1523 530H1537M1530 523V537" stroke="#ffe8f4" stroke-width="2" opacity=".8" /><path d="M1086 210H1094M1090 206V214" stroke="#ffe8f4" stroke-width="2" opacity=".8" /></g>
   <path d="M795 149 C753 155 735 202 751 242 C773 293 838 294 858 247 C829 271 789 249 781 219 C775 191 784 165 795 149 Z" fill="#ffe0c6"/>
-  <path d="M955 357 Q1080 289 1160 311 Q1194 330 1148 385" fill="none" stroke="#f9c6e7" stroke-width="4.5" stroke-linecap="round" opacity=".88"/>
   <!-- cloud banks at left edge, away from main heading -->
   <g fill="url(#cloud-left)" opacity=".9">
     <path d="M0 201Q11 174 42 180Q34 140 76 130Q113 128 118 162Q156 140 190 168Q221 165 245 199Q292 188 323 227Q357 232 378 258Q416 248 446 289Q481 288 521 321Q315 311 232 277Q109 284 0 307Z"/>
@@ -494,7 +519,7 @@ declare(strict_types=1);
 
     <footer>
         <div class="footer-inner container">
-            <a class="brand footer-brand" href="#"><span class="brand-mark">☾</span> AYUNIYA</a>
+            <a class="brand footer-brand" href="#"><span class="brand-mark">☾</span><span class="footer-brand-name">AYUNIYA</span></a>
             <p class="footer-tagline">Your space, your story, your aura.</p>
             <p class="footer-copy">&copy; <?php echo date('Y'); ?> AYUNIYA. Made with intention.</p>
         </div>

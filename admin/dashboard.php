@@ -19,7 +19,7 @@ if (!defined('ADMIN_PAGE_SECTION')) {
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="../assets/css/admin.css?v=20261116-9">
+        <link rel="stylesheet" href="../assets/css/admin.css?v=20261218-1">
         <link rel="stylesheet" href="../assets/css/theme.css?v=20261216-18">
     </head>
     <body class="admin-dashboard">
@@ -246,7 +246,7 @@ $searchQuery = $search !== '' ? '&amp;search=' . rawurlencode($search) : '';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/admin.css?v=20261116-9">
+    <link rel="stylesheet" href="../assets/css/admin.css?v=20261218-1">
     <link rel="stylesheet" href="../assets/css/theme.css?v=20261216-18">
 </head>
 <body class="admin-dashboard">

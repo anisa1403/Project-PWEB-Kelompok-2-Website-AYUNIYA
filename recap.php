@@ -39,11 +39,11 @@ $previousMonth = $monthStart->modify('-1 month');
 $nextMonth = $monthStart->modify('+1 month');
 $selectedDateKey = $selectedDate?->format('Y-m-d');
 $moodLabels = [
-    'happy' => ['label' => 'Happy', 'emoji' => '😊'],
-    'good' => ['label' => 'Good', 'emoji' => '🙂'],
-    'okay' => ['label' => 'Okay', 'emoji' => '😐'],
-    'sad' => ['label' => 'Sad', 'emoji' => '😢'],
-    'stressed' => ['label' => 'Stressed', 'emoji' => '😫'],
+    'happy' => ['label' => 'Happy'],
+    'good' => ['label' => 'Good'],
+    'okay' => ['label' => 'Okay'],
+    'sad' => ['label' => 'Sad'],
+    'stressed' => ['label' => 'Stressed'],
 ];
 
 $statement = $pdo->prepare('SELECT COUNT(*) FROM moods WHERE user_id = ?');
@@ -81,10 +81,6 @@ $highestMoodCount = $monthlyMoodCount > 0 ? max($moodCounts) : 0;
 $topMoodKeys = $highestMoodCount > 0
     ? array_keys(array_filter($moodCounts, static fn (int $count): bool => $count === $highestMoodCount))
     : [];
-$topMoodLabels = array_map(
-    static fn (string $key): string => $moodLabels[$key]['emoji'] . ' ' . $moodLabels[$key]['label'],
-    $topMoodKeys
-);
 $maxMoodCount = max($moodCounts);
 
 $dayJournals = [];
@@ -124,10 +120,13 @@ require __DIR__ . '/includes/app_header.php';
     .recap-insight-summary small{color:#715b83;font-size:12px}
     .recap-insight-summary strong{margin-top:7px;color:#684487;font-family:'Playfair Display',serif;font-size:clamp(23px,3vw,34px);line-height:1.2}
     .recap-insight-summary p{margin:9px 0 0;color:#715b83;font-size:12px}
-    .recap-insight-summary .recap-insight-top{color:#684487;font-weight:700}
+    .recap-insight-summary .recap-insight-top{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;color:#684487;font-weight:700}
+    .recap-insight-top-item{display:inline-flex;align-items:center;gap:4px}
+    .recap-insight-top-item img{display:block;width:24px;height:24px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(49,25,66,.2))}
     .recap-insight-bars{display:grid;align-content:center;gap:14px;padding:20px;border:1px solid #ebe4f0;border-radius:18px;background:#fff}
     .recap-insight-row{display:grid;grid-template-columns:minmax(85px,.7fr) minmax(80px,1.3fr) 24px;align-items:center;gap:10px}
-    .recap-insight-label{color:#594969;font-size:12px;font-weight:700}
+    .recap-insight-label{display:flex;align-items:center;gap:5px;color:#594969;font-size:12px;font-weight:700}
+    .recap-insight-label img{display:block;width:22px;height:22px;flex:0 0 22px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(49,25,66,.18))}
     .recap-insight-track{height:10px;overflow:hidden;border-radius:999px;background:#eee8f3}
     .recap-insight-fill{display:block;height:100%;min-width:0;border-radius:inherit;background:linear-gradient(90deg,#8f58b8,#d879ad);transition:width .35s ease}
     .recap-insight-count{color:#594969;font-size:12px;font-weight:700;text-align:right}
@@ -150,7 +149,8 @@ require __DIR__ . '/includes/app_header.php';
     .recap-calendar-day.has-mood:hover{border-color:#b98ad0;background:#f8edfc}
     .recap-calendar-day.selected{border-color:#8958a8;background:linear-gradient(145deg,#f3e5fb,#fcebf5);box-shadow:inset 0 0 0 1px #8958a8}
     .recap-calendar-day time{font-size:13px;font-weight:700;line-height:1}
-    .recap-calendar-mood{min-height:22px;font-size:19px;line-height:1}
+    .recap-calendar-mood{display:block;min-height:27px;line-height:1}
+    .recap-calendar-mood img{display:block;width:27px;height:27px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(49,25,66,.18))}
     .recap-day-dialog{position:fixed;top:50%;left:50%;width:min(760px,calc(100vw - 32px));max-width:none;max-height:min(82vh,820px);margin:0;padding:clamp(20px,4vw,32px);overflow-y:auto;transform:translate(-50%,-50%);border:1px solid #ead8f0;border-radius:25px;color:inherit;background:linear-gradient(145deg,#fffaff,#fff 55%,#fcf3fc);box-shadow:0 28px 90px rgba(49,27,64,.28)}
     .recap-day-dialog::backdrop{background:rgba(38,25,48,.48);backdrop-filter:blur(5px)}
     .recap-day-heading{align-items:flex-start;margin-bottom:20px;padding-right:42px}
@@ -169,7 +169,7 @@ require __DIR__ . '/includes/app_header.php';
     .recap-day-detail{min-width:0;padding:18px;border:1px solid #eedff2;border-radius:17px;background:rgba(255,255,255,.62)}
     .recap-day-detail h3{margin-bottom:12px;color:#563d67;font-family:'Poppins','DM Sans',sans-serif;font-size:14px}
     .recap-mood-entry{display:flex;align-items:flex-start;gap:13px}
-    .recap-mood-emoji{font-size:34px;line-height:1}
+    .recap-mood-emoji{display:block;width:54px;height:54px;flex:0 0 54px;object-fit:contain;filter:drop-shadow(0 5px 6px rgba(49,25,66,.22))}
     .recap-mood-entry strong{color:#65427f;font-size:14px}
     .recap-mood-entry p,.recap-day-empty{margin:7px 0 0;color:#806e8b;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
     .recap-day-list{display:grid;gap:10px}
@@ -178,7 +178,7 @@ require __DIR__ . '/includes/app_header.php';
     .recap-day-item p{margin:5px 0 0;color:#806e8b;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
     .recap-day-item small{display:inline-block;margin-top:6px;color:#8254a0;font-size:10px;font-weight:700}
     .recap-day-prompt{margin:0;color:#806e8b;font-size:13px}
-    @media(max-width:600px){.recap-insight-grid{grid-template-columns:1fr}.recap-insight-summary{min-height:0;padding:18px}.recap-insight-bars{padding:17px}.recap-insight-row{grid-template-columns:minmax(74px,.8fr) minmax(50px,1.2fr) 20px;gap:8px}.recap-insight-label,.recap-insight-count{font-size:11px}.recap-calendar-grid{gap:5px}.recap-calendar-empty,.recap-calendar-day{min-height:58px}.recap-calendar-day{gap:3px;padding:5px 2px;border-radius:11px}.recap-calendar-weekday{font-size:9px}.recap-calendar-mood{font-size:16px}.recap-day-dialog{width:calc(100vw - 20px);max-height:88vh;padding:22px 16px;border-radius:20px}.recap-day-details{grid-template-columns:1fr}.recap-day-counts{gap:7px}.recap-day-count{padding:10px}.recap-day-heading{align-items:center}}
+    @media(max-width:600px){.recap-insight-grid{grid-template-columns:1fr}.recap-insight-summary{min-height:0;padding:18px}.recap-insight-bars{padding:17px}.recap-insight-row{grid-template-columns:minmax(74px,.8fr) minmax(50px,1.2fr) 20px;gap:8px}.recap-insight-label,.recap-insight-count{font-size:11px}.recap-insight-label img{width:19px;height:19px;flex-basis:19px}.recap-calendar-grid{gap:5px}.recap-calendar-empty,.recap-calendar-day{min-height:58px}.recap-calendar-day{gap:3px;padding:5px 2px;border-radius:11px}.recap-calendar-weekday{font-size:9px}.recap-calendar-mood{min-height:22px}.recap-calendar-mood img{width:22px;height:22px}.recap-day-dialog{width:calc(100vw - 20px);max-height:88vh;padding:22px 16px;border-radius:20px}.recap-day-details{grid-template-columns:1fr}.recap-day-counts{gap:7px}.recap-day-count{padding:10px}.recap-day-heading{align-items:center}}
 </style>
 <main class="content recap-page">
     <p class="eyebrow">Your little universe ✦</p>
@@ -204,8 +204,15 @@ require __DIR__ . '/includes/app_header.php';
                 <div class="recap-insight-summary">
                     <small>Mood check-ins recorded</small>
                     <strong><?php echo $monthlyMoodCount; ?> day<?php echo $monthlyMoodCount === 1 ? '' : 's'; ?></strong>
-                    <?php if ($topMoodLabels): ?>
-                        <p><?php echo count($topMoodLabels) === 1 ? 'Most logged mood' : 'Moods tied for most logged'; ?>: <span class="recap-insight-top"><?php echo e(implode(', ', $topMoodLabels)); ?></span></p>
+                    <?php if ($topMoodKeys): ?>
+                        <p><?php echo count($topMoodKeys) === 1 ? 'Most logged mood' : 'Moods tied for most logged'; ?>:
+                            <span class="recap-insight-top">
+                                <?php foreach ($topMoodKeys as $index => $topMoodKey): ?>
+                                    <?php if ($index > 0): ?><span aria-hidden="true">,</span><?php endif; ?>
+                                    <span class="recap-insight-top-item"><img src="assets/images/moods/<?php echo e($topMoodKey); ?>.svg" alt=""><span><?php echo e($moodLabels[$topMoodKey]['label']); ?></span></span>
+                                <?php endforeach; ?>
+                            </span>
+                        </p>
                     <?php endif; ?>
                 </div>
                 <div class="recap-insight-bars" role="group" aria-label="Mood check-in counts for <?php echo e($monthStart->format('F Y')); ?>">
@@ -213,7 +220,7 @@ require __DIR__ . '/includes/app_header.php';
                         <?php $moodCount = $moodCounts[$key]; ?>
                         <?php $barWidth = $maxMoodCount > 0 ? (int) round(($moodCount / $maxMoodCount) * 100) : 0; ?>
                         <div class="recap-insight-row">
-                            <span class="recap-insight-label"><?php echo e($moodLabel['emoji'] . ' ' . $moodLabel['label']); ?></span>
+                            <span class="recap-insight-label"><img src="assets/images/moods/<?php echo e($key); ?>.svg" alt=""><span><?php echo e($moodLabel['label']); ?></span></span>
                             <span class="recap-insight-track" aria-hidden="true"><span class="recap-insight-fill" style="width:<?php echo $barWidth; ?>%"></span></span>
                             <span class="recap-insight-count"><?php echo $moodCount; ?></span>
                         </div>
@@ -265,7 +272,7 @@ require __DIR__ . '/includes/app_header.php';
                    aria-label="<?php echo e($dayLabel); ?>"
                    <?php echo $isSelected ? 'aria-current="date"' : ''; ?>>
                     <time datetime="<?php echo e($dateKey); ?>"><?php echo $day; ?></time>
-                    <span class="recap-calendar-mood" aria-hidden="true"><?php echo $moodInfo !== null ? e($moodInfo['emoji']) : ''; ?></span>
+                    <span class="recap-calendar-mood" aria-hidden="true"><?php if ($moodInfo !== null): ?><img src="assets/images/moods/<?php echo e((string) $dayMood['mood']); ?>.svg" alt=""><?php endif; ?></span>
                 </a>
             <?php endfor; ?>
         </div>
@@ -289,7 +296,11 @@ require __DIR__ . '/includes/app_header.php';
                     <?php if ($selectedMood !== null): ?>
                         <?php $selectedMoodInfo = $moodLabels[(string) $selectedMood['mood']] ?? null; ?>
                         <div class="recap-mood-entry">
-                            <span class="recap-mood-emoji" aria-hidden="true"><?php echo $selectedMoodInfo !== null ? e($selectedMoodInfo['emoji']) : '♡'; ?></span>
+                            <?php if ($selectedMoodInfo !== null): ?>
+                                <img class="recap-mood-emoji" src="assets/images/moods/<?php echo e((string) $selectedMood['mood']); ?>.svg" alt="">
+                            <?php else: ?>
+                                <span class="recap-mood-emoji" aria-hidden="true">♡</span>
+                            <?php endif; ?>
                             <div>
                                 <strong><?php echo $selectedMoodInfo !== null ? e($selectedMoodInfo['label']) : e(ucfirst((string) $selectedMood['mood'])); ?></strong>
                                 <p><?php echo trim((string) $selectedMood['note']) !== '' ? nl2br(e((string) $selectedMood['note'])) : 'No note was added for this check-in.'; ?></p>

@@ -31,8 +31,7 @@ require __DIR__ . '/includes/app_header.php';
 ?>
 <style>
     .dashboard-welcome { position:relative; isolation:isolate; display:flex; align-items:end; justify-content:space-between; gap:25px; overflow:hidden; padding:38px; border:1px solid rgba(255,255,255,.8); border-radius:28px; background:linear-gradient(125deg,#fff 8%,#f0e8fc 62%,#f8e6f1); box-shadow:0 18px 45px rgba(112,83,156,.12); }
-    .dashboard-welcome::before,.dashboard-welcome::after { position:absolute; z-index:-1; border-radius:50%; content:""; }
-    .dashboard-welcome::before { width:210px; height:210px; right:22%; bottom:-145px; background:rgba(150,119,197,.2); }
+    .dashboard-welcome::after { position:absolute; z-index:-1; border-radius:50%; content:""; }
     .dashboard-welcome::after { width:110px; height:110px; right:5%; top:-55px; background:rgba(248,230,241,.8); }
     .daily-note { max-width:260px; color:var(--deep-purple); font-family:"Playfair Display",serif; font-size:19px; }
     .dashboard-section-title { display:flex; align-items:end; justify-content:space-between; gap:20px; margin:38px 0 17px; }
@@ -70,6 +69,7 @@ require __DIR__ . '/includes/app_header.php';
 </style>
 <main class="content">
     <section class="dashboard-welcome">
+        <span class="dashboard-orb" aria-hidden="true"></span>
         <div><p class="eyebrow">Your personal universe</p><h1><?php echo $greeting; ?>, <span><?php echo e((string) $_SESSION['user_name']); ?>.</span></h1><p class="subcopy">Welcome back. Make a little space for what matters to you today.</p></div>
         <p class="daily-note">“You do not have to have it all figured out at once.”</p>
     </section>
@@ -85,4 +85,49 @@ require __DIR__ . '/includes/app_header.php';
         <div class="dashboard-panel"><h2>Goal progress</h2><div class="stats"><div class="stat"><strong><?php echo $totalGoals; ?></strong><small>Total goals</small></div><div class="stat"><strong><?php echo $completedGoals; ?></strong><small>Completed</small></div><div class="stat"><strong><?php echo $goalProgress; ?>%</strong><small>Progress</small></div></div><div class="progress"><span></span></div><a class="quick-link" href="goals.php">Manage goals →</a></div>
     </section>
 </main>
+<script>
+(() => {
+    const card = document.querySelector(".dashboard-welcome");
+    const orb = card?.querySelector(".dashboard-orb");
+    if (!card || !orb) return;
+
+    const textElements = Array.from(card.querySelectorAll(".eyebrow, h1, .subcopy"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const updateOrbitPath = () => {
+        const width = card.clientWidth;
+        const height = card.clientHeight;
+        const radius = Math.min(parseFloat(getComputedStyle(card).borderTopLeftRadius) || 0, width / 2, height / 2);
+        orb.style.offsetPath = `path("M ${radius} 0 H ${width - radius} A ${radius} ${radius} 0 0 1 ${width} ${radius} V ${height - radius} A ${radius} ${radius} 0 0 1 ${width - radius} ${height} H ${radius} A ${radius} ${radius} 0 0 1 0 ${height - radius} V ${radius} A ${radius} ${radius} 0 0 1 ${radius} 0 Z")`;
+    };
+
+    const updateTextContrast = () => {
+        const orbBounds = orb.getBoundingClientRect();
+        const overlapsText = textElements.some((element) => {
+            const textBounds = element.getBoundingClientRect();
+            return orbBounds.left < textBounds.right
+                && orbBounds.right > textBounds.left
+                && orbBounds.top < textBounds.bottom
+                && orbBounds.bottom > textBounds.top;
+        });
+        card.classList.toggle("orbit-over-text", overlapsText);
+    };
+
+    updateOrbitPath();
+    if (window.ResizeObserver) {
+        new ResizeObserver(updateOrbitPath).observe(card);
+    } else {
+        window.addEventListener("resize", updateOrbitPath);
+    }
+
+    updateTextContrast();
+    if (!reducedMotion.matches) {
+        const monitorTextContrast = () => {
+            updateTextContrast();
+            window.requestAnimationFrame(monitorTextContrast);
+        };
+        window.requestAnimationFrame(monitorTextContrast);
+    }
+})();
+</script>
 <?php require __DIR__ . '/includes/app_footer.php'; ?>

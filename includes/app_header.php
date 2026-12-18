@@ -26,7 +26,7 @@ $avatarInitial = strtoupper(substr((string) $_SESSION['user_name'], 0, 1));
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css?v=20261116-9">
 <link rel="stylesheet" href="assets/css/storybook.css?v=20261116-9">
-<link rel="stylesheet" href="assets/css/theme.css?v=20261216-18">
+<link rel="stylesheet" href="assets/css/theme.css?v=20261218-25">
 <script src="https://unpkg.com/feather-icons"></script>
 </head>
 <body>

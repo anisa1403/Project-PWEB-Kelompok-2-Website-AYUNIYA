@@ -9,11 +9,11 @@ $userId = (int) $_SESSION['user_id'];
 $message = '';
 $error = '';
 $moods = [
-    'happy' => ['label' => 'Happy', 'emoji' => '😊', 'color' => 'yellow'],
-    'good' => ['label' => 'Good', 'emoji' => '🙂', 'color' => 'green'],
-    'okay' => ['label' => 'Okay', 'emoji' => '😐', 'color' => 'lavender'],
-    'sad' => ['label' => 'Sad', 'emoji' => '😢', 'color' => 'blue'],
-    'stressed' => ['label' => 'Stressed', 'emoji' => '😫', 'color' => 'pink'],
+    'happy' => ['label' => 'Happy', 'color' => 'yellow'],
+    'good' => ['label' => 'Good', 'color' => 'green'],
+    'okay' => ['label' => 'Okay', 'color' => 'lavender'],
+    'sad' => ['label' => 'Sad', 'color' => 'blue'],
+    'stressed' => ['label' => 'Stressed', 'color' => 'pink'],
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -86,16 +86,24 @@ require __DIR__ . '/includes/app_header.php';
     .mood-choice { position:relative; cursor:pointer; }
     .mood-choice input { position:absolute; width:1px; height:1px; opacity:0; }
     .mood-choice-card { display:flex; min-height:132px; flex-direction:column; align-items:center; justify-content:center; gap:9px; padding:16px 8px; border:1px solid var(--line); border-radius:17px; color:var(--muted); background:var(--bg); text-align:center; transition:transform .28s ease, border-color .28s ease, box-shadow .28s ease, background .28s ease; }
-    .mood-emoji { display:block; font-size:38px; line-height:1; filter:saturate(.9); transition:transform .35s cubic-bezier(.34,1.56,.64,1), filter .28s ease; }
+    .mood-emoji { display:grid; width:64px; height:64px; place-items:center; animation:mood-float 2.8s ease-in-out infinite; }
+    .mood-emoji img { display:block; width:64px; height:64px; object-fit:contain; filter:drop-shadow(0 5px 5px rgba(49,25,66,.22)); transition:transform .3s ease,filter .3s ease; }
+    .mood-choice:nth-child(2) .mood-emoji { animation-delay:.2s; }
+    .mood-choice:nth-child(3) .mood-emoji { animation-delay:.4s; }
+    .mood-choice:nth-child(4) .mood-emoji { animation-delay:.6s; }
+    .mood-choice:nth-child(5) .mood-emoji { animation-delay:.8s; }
     .mood-choice-card small { font-size:13px; font-weight:700; }
+    .mood-history-heading { display:flex; align-items:center; gap:9px; }
+    .mood-history-face { display:block; width:34px; height:34px; object-fit:contain; filter:drop-shadow(0 3px 4px rgba(49,25,66,.2)); }
     .mood-choice:hover .mood-choice-card, .mood-choice input:focus-visible + .mood-choice-card { border-color:var(--purple); box-shadow:0 12px 25px rgba(112,83,156,.13); transform:translateY(-5px); }
-    .mood-choice:hover .mood-emoji { filter:saturate(1.25); transform:translateY(-6px) rotate(-8deg) scale(1.16); }
+    .mood-choice:hover .mood-emoji img { filter:drop-shadow(0 8px 7px rgba(49,25,66,.3)); transform:translateY(-3px) rotate(-8deg) scale(1.12); }
     .mood-choice input:checked + .mood-choice-card { border-color:var(--deep-purple); color:var(--deep-purple); background:var(--lavender); box-shadow:0 10px 24px rgba(112,83,156,.16); transform:translateY(-3px); }
-    .mood-choice input:checked + .mood-choice-card .mood-emoji { filter:saturate(1.3); transform:scale(1.12); }
+    .mood-choice input:checked + .mood-choice-card .mood-emoji img { filter:drop-shadow(0 7px 8px rgba(49,25,66,.3)); transform:scale(1.08); }
     .mood-choice:nth-child(1) input:checked + .mood-choice-card { background:#fff4d6; border-color:#e7c56e; }
     .mood-choice:nth-child(2) input:checked + .mood-choice-card { background:var(--green); border-color:#a9cdb0; }
     .mood-choice:nth-child(4) input:checked + .mood-choice-card { background:#e5f0fa; border-color:#a9c9e6; }
     .mood-choice:nth-child(5) input:checked + .mood-choice-card { background:var(--pink); border-color:#e0aac4; }
+    .mood-save-button { display:flex; width:max-content; margin-top:20px; }
     .list-item { position:relative; padding-right:190px; }
     .history-actions { position:absolute; top:50%; right:18px; display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; transform:translateY(-50%); }
     .history-action { display:inline-flex; min-height:34px; align-items:center; gap:6px; padding:0 11px; border:1px solid var(--line); border-radius:9px; color:var(--deep-purple); background:var(--white); cursor:pointer; font:inherit; font-size:12px; font-weight:700; transition:background .2s ease, transform .2s ease; }
@@ -111,10 +119,11 @@ require __DIR__ . '/includes/app_header.php';
     .mood-modal-form label { display:grid; gap:7px; font-size:13px; font-weight:700; }
     .mood-modal-form select,.mood-modal-form textarea { width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:11px; color:var(--ink); background:var(--bg); font:inherit; }
     .mood-modal-form textarea { min-height:110px; resize:vertical; }
+    @keyframes mood-float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-5px); } }
     body.modal-open { overflow:hidden; }
     @media (max-width:760px) { .mood-form-layout { grid-template-columns:1fr; gap:22px; } .mood-form-side + .mood-form-side { padding-left:0; border-top:1px solid var(--line); border-left:0; padding-top:22px; } .mood-choice-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); } .list-item { padding-right:18px; padding-bottom:70px; } .history-actions { top:auto; right:18px; bottom:17px; transform:none; } }
     @media (max-width:480px) { .mood-choice-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .mood-choice-card { min-height:118px; } }
-    @media (prefers-reduced-motion:reduce) { .mood-choice-card,.mood-emoji { transition:none; } }
+    @media (prefers-reduced-motion:reduce) { .mood-choice-card,.mood-emoji,.mood-emoji img { transition:none; animation:none; } }
 </style>
 <main class="content">
     <p class="eyebrow">Awareness</p>
@@ -130,14 +139,14 @@ require __DIR__ . '/includes/app_header.php';
                         <?php foreach ($moods as $key => $mood): ?>
                             <label class="mood-choice">
                                 <input type="radio" name="mood" value="<?php echo e($key); ?>" <?php echo $todayMood === $key ? 'checked' : ''; ?> required>
-                                <span class="mood-choice-card"><span class="mood-emoji" aria-hidden="true"><?php echo $mood['emoji']; ?></span><small><?php echo e($mood['label']); ?></small></span>
+                                <span class="mood-choice-card"><span class="mood-emoji" aria-hidden="true"><img src="assets/images/moods/<?php echo e($key); ?>.svg" alt="" width="64" height="64"></span><small><?php echo e($mood['label']); ?></small></span>
                             </label>
                         <?php endforeach; ?>
                     </div>
                 </fieldset>
                 <div class="mood-form-side">
                     <label>Write a little<textarea name="note" placeholder="What made you feel this way?"></textarea></label>
-                    <button class="button" type="submit">Save my mood <i data-feather="arrow-right"></i></button>
+                    <button class="button mood-save-button" type="submit">Save my mood <i data-feather="arrow-right"></i></button>
                 </div>
             </div>
         </form>
@@ -152,7 +161,7 @@ require __DIR__ . '/includes/app_header.php';
             <?php if (!$history): ?><p class="subcopy"><?php echo $search !== '' ? 'Tidak ada mood yang cocok dengan pencarianmu.' : 'Belum ada riwayat mood.'; ?></p><?php endif; ?>
             <?php foreach ($history as $entry): ?>
                 <article class="list-item">
-                    <h3><?php echo e($moods[$entry['mood']]['emoji'] . ' ' . $moods[$entry['mood']]['label']); ?> · <?php echo e((string) $entry['mood_date']); ?></h3>
+                    <h3 class="mood-history-heading"><img class="mood-history-face" src="assets/images/moods/<?php echo e((string) $entry['mood']); ?>.svg" alt=""><span><?php echo e($moods[$entry['mood']]['label']); ?> · <?php echo e((string) $entry['mood_date']); ?></span></h3>
                     <p><?php echo e((string) ($entry['note'] ?: 'No note added.')); ?></p>
                     <div class="history-actions">
                         <button class="history-action edit-mood" type="button" data-mood-id="<?php echo (int) $entry['id_mood']; ?>" data-mood="<?php echo e((string) $entry['mood']); ?>" data-note="<?php echo e((string) $entry['note']); ?>"><i data-feather="edit-3"></i> Edit</button>
@@ -185,7 +194,7 @@ require __DIR__ . '/includes/app_header.php';
             <input type="hidden" name="mood_id" id="edit-mood-id">
             <label>Mood
                 <select name="mood" id="edit-mood-value" required>
-                    <?php foreach ($moods as $key => $mood): ?><option value="<?php echo e($key); ?>"><?php echo e($mood['emoji'] . ' ' . $mood['label']); ?></option><?php endforeach; ?>
+                    <?php foreach ($moods as $key => $mood): ?><option value="<?php echo e($key); ?>"><?php echo e($mood['label']); ?></option><?php endforeach; ?>
                 </select>
             </label>
             <label>Write a little<textarea name="note" id="edit-mood-note"></textarea></label>
